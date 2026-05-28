@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carlos Camacho | Archivo, Obra e Investigación</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter para UI, Georgia para Ensayos, JetBrains Mono para códigos/registros -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        archive: {
+                            paper: '#FBFBFB',
+                            ink: '#111111',
+                            border: '#CCCCCC',
+                            vialBlue: '#0044CC',
+                            darkPaper: '#0D0D0D',
+                            darkInk: '#E5E5E5',
+                            darkBorder: '#333333'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Georgia', 'serif'],
+                        mono: ['"JetBrains Mono"', 'Courier New', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for brutalist technical aesthetic */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .light ::-webkit-scrollbar-thumb {
+            background: #CCCCCC;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #333333;
+        }
+        /* Aesthetic transitions */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-archive-paper text-archive-ink font-sans transition-colors duration-300 min-h-screen flex flex-col selection:bg-archive-vialBlue selection:text-white">
+
+    <script>
+        // Seed Data based on PRD Specification
+        const APP_DATA = {
+            artista: {
+                nombre: "Carlos Camacho",
+                roles: ["Artista Visual", "Investigador"],
+                origen: "Colombia",
+                home_text: "Mi práctica artística explora las tensiones entre precariedad, aprendizaje, trabajo y ciudad. A través de intervenciones urbanas, performance y registros audiovisuales, investigo cómo se construyen los significados sociales y cómo ciertos cuerpos, oficios y saberes son invisibilizados o desvalorizados. Mi trabajo articula arte, investigación y pedagogía para proponer nuevas formas de leer la vida cotidiana y sus estructuras de poder.",
+                bio_corta: "Carlos Camacho es artista visual e investigador colombiano. Su trabajo aborda la relación entre ciudad, precariedad, educación y prácticas sociales, mediante intervenciones urbanas, performance y registros audiovisuales. Ha participado en bienales, festivales y exposiciones en Colombia y el exterior, y combina su práctica artística con investigación académica en educación, cultura y políticas públicas.",
+                bio_extendida: "La obra de Carlos Camacho se desarrolla en la intersección entre arte, ciudad y aprendizaje. Sus proyectos exploran cómo los cuerpos y oficios precarizados producen conocimiento, cómo se construyen las jerarquías del valor social y cómo la vida cotidiana se convierte en un espacio de resistencia simbólica.\n\nSu trabajo incluye intervenciones urbanas, performance, fotografía y video, con series como Campus, Bronx, Post Festum, Afecto Concreto y Señalamiento Vial. Ha sido ganador de la Bienal de Arte de Bucaramanga y ha participado en festivales de performance, residencias y exposiciones colectivas.\n\nParalelamente, desarrolla investigación académica en educación, políticas culturales y prácticas pedagógicas, con publicaciones indexadas en Scopus y participación en proyectos institucionales.",
+                statement: "Mi práctica artística parte de la idea de que el valor no es inherente a los objetos o acciones, sino que se construye socialmente. Me interesa intervenir esos sistemas de valor, tensionarlos y exponer sus contradicciones. Trabajo con personas, oficios y espacios que suelen ser invisibilizados, para revelar cómo producen conocimiento y cómo sus experiencias cuestionan las narrativas dominantes sobre mérito, progreso y éxito."
+            },
+            series_obra: [
+                { 
+                    id: "campus", 
+                    titulo: "Campus", 
+                    año: "2023", 
+                    categoria: "Serie Principal", 
+                    tecnica: "Instalación multimedia, fotografía y archivo", 
+                    medidas: "Dimensiones variables",
+                    registro: "CC-2023-01",
+                    locacion: "Universidad Nacional de Colombia, Bogotá",
+                    descripcion: "Exploración de los espacios de aprendizaje institucionales y las lógicas de exclusión simbólica de los cuerpos externos. Una investigación visual sobre la arquitectura del aprendizaje formal.",
+                    imagenes: [
+                        { src: "https://placehold.co/800x500/1e293b/ffffff?text=Campus+I+-+El+Atril+Vacio", caption: "Evidencia #01: Registro del aula de conferencias vacía tras la suspensión presupuestaria." },
+                        { src: "https://placehold.co/800x500/475569/ffffff?text=Campus+II+-+Linderos", caption: "Evidencia #02: Linderos físicos y cercas perimetrales del complejo universitario." },
+                        { src: "https://placehold.co/800x500/334155/ffffff?text=Campus+III+-+Mobiliario", caption: "Evidencia #03: Detalle de pupitre escolar modificado por los estudiantes." }
+                    ]
+                },
+                { 
+                    id: "post-festum", 
+                    titulo: "Post Festum", 
+                    año: "2022", 
+                    categoria: "Serie Principal", 
+                    tecnica: "Registro de performance, video 4K, residuos físicos",
+                    medidas: "Loop de 12 minutos",
+                    registro: "CC-2022-02",
+                    locacion: "Plaza de Bolívar, Bogotá",
+                    descripcion: "Registro visual de las ruinas efímeras tras las celebraciones de la victoria política y el trabajo de limpieza municipal invisibilizado que ocurre durante la madrugada.",
+                    imagenes: [
+                        { src: "https://placehold.co/800x500/0f172a/ffffff?text=Post+Festum+I+-+Residuos", caption: "Ficha #01: Fragmentos de pirotecnia y confeti sobre el adoquín patrimonial a las 4:12 AM." },
+                        { src: "https://placehold.co/800x500/1e293b/ffffff?text=Post+Festum+II+-+El+Barrido", caption: "Ficha #02: Sombra del operario de barrido proyectada en la fachada del Capitolio." }
+                    ]
+                },
+                { 
+                    id: "retrato-esfuerzo", 
+                    titulo: "Retrato de un esfuerzo", 
+                    año: "2021", 
+                    categoria: "Serie Principal", 
+                    tecnica: "Fotografía analógica de mediano formato",
+                    medidas: "100 x 100 cm c/u",
+                    registro: "CC-2021-03",
+                    locacion: "Talleres informales de herrería, Bucaramanga",
+                    descripcion: "Fotografía documental enfocada en los gestos anatómicos mínimos y las posturas corporales requeridas para la labor manual cotidiana precarizada.",
+                    imagenes: [
+                        { src: "https://placehold.co/800x500/38bdf8/ffffff?text=Retrato+I+-+Manos", caption: "Registro anatómico #04: Manos de soldador de rejas tras una jornada de 14 horas." }
+                    ]
+                },
+                { 
+                    id: "bronx", 
+                    titulo: "Bronx", 
+                    año: "2020", 
+                    categoria: "Serie Principal", 
+                    tecnica: "Derivas etnográficas, recolección de escombros y planimetría",
+                    medidas: "Dimensiones variables",
+                    registro: "CC-2020-04",
+                    locacion: "Antiguo sector de El Bronx, Bogotá",
+                    descripcion: "Intervenciones y etnografías espaciales en zonas sujetas a procesos de renovación urbana violenta y desplazamiento mercantil.",
+                    imagenes: [
+                        { src: "https://placehold.co/800x500/111827/ffffff?text=Bronx+I+-+La+Frontera", caption: "Carcasa estructural: Línea de control policial durante las demoliciones del cuadrante sur." }
+                    ]
+                },
+                { 
+                    id: "artista", 
+                    titulo: "ARTISTA", 
+                    año: "2022", 
+                    categoria: "Serie Principal", 
+                    tecnica: "Acción conceptual e intercambio burocrático",
+                    medidas: "Documentación en carpeta folio",
+                    registro: "CC-2022-05",
+                    locacion: "Oficinas del Ministerio de Trabajo, Bogotá",
+                    descripcion: "Cuestionamiento burocrático y legal del rol social, la remuneración y el estatus laboral de la figura del artista contemporáneo.",
+                    imagenes: [
+                        { src: "https://placehold.co/800x500/4b5563/ffffff?text=ARTISTA+I+-+Oficio", caption: "Expediente de correspondencia: Copia del derecho de petición radicado el 14 de marzo." }
+                    ]
+                },
+                { 
+                    id: "conversatorio-2x9", 
+                    titulo: "Conversatorio Dos con Nueve", 
+                    año: "2021", 
+                    categoria: "Serie Principal", 
+                    tecnica: "Performance colaborativo en transporte público",
+                    medidas: "Acción de 3 horas",
+                    registro: "CC-2021-06",
+                    locacion: "Estación Calle 22, TransMilenio",
+                    descripcion: "Performance colectivo y diálogo efímero en el espacio público que discute las dinámicas de transporte y la informalidad laboral urbana.",
+                    imagenes: [
+                        { src: "https://placehold.co/800x500/1f2937/ffffff?text=Conversatorio+2x9+-+Accion", caption: "Captura de video: Distribución de volantes tipográficos a los pasajeros de la ruta circular." }
+                    ]
+                },
+                { 
+                    id: "afecto-concreto", 
+                    titulo: "Afecto Concreto", 
+                    año: "2023", 
+                    categoria: "Serie Principal", 
+                    tecnica: "Escultura en concreto colado y retratos sonoros",
+                    medidas: "Bloques de 30x30x30 cm",
+                    registro: "CC-2023-07",
+                    locacion: "Altos de Cazucá, Soacha",
+                    descripcion: "Análisis materialista e íntimo de los procesos de autoconstrucción urbana y los lazos vecinales creados mediante el préstamo de herramientas.",
+                    imagenes: [
+                        { src: "https://placehold.co/800x500/52525b/ffffff?text=Afecto+Concreto+I+-+Texturas", caption: "Detalle: Huella digital de albañil plasmada en el concreto fresco de cimentación." }
+                    ]
+                },
+                { 
+                    id: "intervenciones-viales", 
+                    titulo: "Intervenciones Viales", 
+                    año: "2022", 
+                    categoria: "Serie Principal", 
+                    tecnica: "Acciones directas en asfalto con pintura de tráfico",
+                    medidas: "Intervenciones a escala 1:1",
+                    registro: "CC-2022-08",
+                    locacion: "Avenida Caracas, Bogotá",
+                    descripcion: "Acciones directas no autorizadas sobre la infraestructura de tránsito urbano para subvertir el sentido de los linderos peatonales.",
+                    imagenes: [
+                        { src: "https://placehold.co/800x500/0284c7/ffffff?text=Intervenciones+Viales+I+-+Flechas", caption: "Intervención #08: Reconfiguración bidireccional de la flecha de desvío obligatorio." }
+                    ]
+                },
+                { 
+                    id: "gris-color", 
+                    titulo: "El gris también es un color", 
+                    año: "2021", 
+                    categoria: "Serie Principal", 
+                    tecnica: "Ensayo fotográfico e impresión láser sobre papel periódico",
+                    medidas: "Tabloide 40 páginas",
+                    registro: "CC-2021-09",
+                    locacion: "Archivos notariales, Bogotá",
+                    descripcion: "Ensayo visual sobre la arquitectura gris de las entidades burocráticas del Estado y los archivos muertos.",
+                    imagenes: [
+                        { src: "https://placehold.co/800x500/3f3f46/ffffff?text=El+Gris+I+-+Burocracia", caption: "Página 12: Repisas metálicas sobrecargadas con expedientes judiciales archivados." }
+                    ]
+                },
+                { 
+                    id: "cruce-vueltas", 
+                    titulo: "Cruce de vueltas", 
+                    año: "2024", 
+                    categoria: "Serie Principal", 
+                    tecnica: "Derivas con GPS y registros de tracción manual",
+                    medidas: "Mapas interactivos vectoriales",
+                    registro: "CC-2024-10",
+                    locacion: "Centro Histórico de Bogotá",
+                    descripcion: "Mapas conceptuales e impresiones de trayectos de repartidores informales utilizando carros de tracción humana.",
+                    imagenes: [
+                        { src: "https://placehold.co/800x500/18181b/ffffff?text=Cruce+vueltas+I+-+Trazados", caption: "Trayecto GPS #109: Acumulación de 14 derivas diarias superpuestas en el espacio urbano." }
+                    ]
+                },
+                { 
+                    id: "señalamiento-vial", 
+                    titulo: "Señalamiento Vial", 
+                    año: "2023", 
+                    categoria: "Serie Principal", 
+                    tecnica: "Señales de tránsito de aluminio modificadas con texto esmaltado",
+                    medidas: "70 x 70 cm",
+                    registro: "CC-2023-11",
+                    locacion: "Espacio Público, Bucaramanga",
+                    descripcion: "Instalación de señales viales modificadas con frases críticas sobre el mérito y el trabajo que reemplazan la señalización técnica institucional.",
+                    imagenes: [
+                        { src: "https://placehold.co/800x500/0284c7/ffffff?text=Señalamiento+Vial+I+-+Sustitucion", caption: "Detalle: Señal vial de 'PARE' modificada con la inscripción de 'ESPERE'." }
+                    ]
+                },
+                { 
+                    id: "norte-sur", 
+                    titulo: "Norte es Sur", 
+                    año: "2023", 
+                    categoria: "Colaboraciones", 
+                    tecnica: "Cartografías invertidas, grabados calcográficos",
+                    medidas: "Dimensiones variables",
+                    registro: "CC-COLAB-01",
+                    locacion: "Proyecto transfronterizo binacional",
+                    descripcion: "Proyecto colectivo que subvierte la hegemonía de las proyecciones cartográficas tradicionales, re-mapeando el flujo migratorio sur-norte.",
+                    imagenes: [
+                        { src: "https://placehold.co/800x500/1e293b/ffffff?text=Norte+es+Sur+I+-+Grabados", caption: "Grabado #01: Mapa invertido de las cordilleras andinas sin fronteras estatales." }
+                    ]
+                },
+                { 
+                    id: "repriser", 
+                    titulo: "Repriser", 
+                    año: "2022", 
+                    categoria: "Colaboraciones", 
+                    tecnica: "Acción comunitaria y archivo fotográfico restaurado",
+                    medidas: "Acción en espacio vecinal",
+                    registro: "CC-COLAB-02",
+                    locacion: "Archivo histórico del Barrio Policarpa, Bogotá",
+                    descripcion: "Reinterpretación performática colaborativa basada en fotografías de las protestas comunitarias y construcciones vecinales solidarias de los años 70.",
+                    imagenes: [
+                        { src: "https://placehold.co/800x500/0f172a/ffffff?text=Repriser+I+-+Reconstruccion", caption: "Acción comunitaria: Vecinos reconstruyen un muro de lodo frente a la fotografía histórica del mismo punto." }
+                    ]
+                }
+            ],
+            procesos: [
+                { 
+                    id: "bitacora", 
+                    titulo: "Bitácora de obra", 
+                    tipo: "Diario visual", 
+                    fecha: "2024 - Continuo",
+                    descripcion: "Anotaciones erráticas sobre la ciudad, bocetos técnicos y fragmentos de conversaciones en el transporte público recopilados en libretas.",
+                    contenido: "El objeto encontrado no requiere ser santificado por la galería. La calle contiene toda la museografía necesaria. El asfalto gastado revela más tensiones que cualquier lienzo de lino. Reflexiones sobre cómo los operarios de barrido nocturno orquestan una danza coreográfica de limpieza que borra los rastros del desenfreno comercial..."
+                },
+                { 
+                    id: "diarios", 
+                    titulo: "Diarios de campo", 
+                    tipo: "Etnografía visual", 
+                    fecha: "2023",
+                    descripcion: "Registro escrito, fotográfico y de audio directo durante las derivas por el sector industrial de Bogotá.",
+                    contenido: "Entrevistado: Don Segundo, herrador y soldador con 42 años de oficio en San Benito. Su taller de 3x4 metros contiene toneladas de chatarra organizada bajo una taxonomía que solo él descifra. El calor del soplete de oxiacetileno deforma la atmósfera. Sus manos no tienen huellas dactilares legibles; el calor las ha borrado convirtiéndolas en un tejido de resistencia pura..."
+                },
+                { 
+                    id: "ensayos", 
+                    titulo: "Ensayos visuales", 
+                    tipo: "Formatos híbridos", 
+                    fecha: "2022",
+                    descripcion: "Yuxtaposición de texturas de asfalto urbano y transcripciones de leyes laborales derogadas.",
+                    contenido: "El contraste entre el asfalto que aguanta el peso del tráfico comercial y el cuerpo humano que empuja las zorras de tracción manual. Las leyes vigentes regulan el tamaño de las llantas, pero omiten la fatiga de las articulaciones de los cargadores de corabastos. Un ensayo fotográfico impreso en offset con tinta negra densa sobre papel periódico gris..."
+                },
+                { 
+                    id: "metodologias", 
+                    titulo: "Metodologías de trabajo", 
+                    tipo: "Pedagogía y Procesos", 
+                    fecha: "2021",
+                    descripcion: "Cruce metodológico entre la sociología del trabajo de la escuela francesa y las derivas situacionistas.",
+                    contenido: "Trazado metodológico: 1. Elección de la ruta basada en el recorrido del camión recolector de basura. 2. Caminata solitaria con grabadora de cinta a 5 metros de distancia del camión. 3. Recolección selectiva de residuos plásticos con marcas de tracción. 4. Clasificación taxonómica en cajas de archivo de cartón Kraft selladas con cera..."
+                }
+            ],
+            investigacion: [
+                { 
+                    id: "pub-scopus", 
+                    titulo: "Publicaciones indexadas", 
+                    tipo: "Artículo de Investigación",
+                    doi: "https://doi.org/10.1016/j.eduart.2023.1023",
+                    revista: "Revista de Pedagogía y Cultura (Scopus Q2)",
+                    año: "2023",
+                    detalles: "Educación de frontera, saberes populares y prácticas performáticas en la periferia urbana colombiana." 
+                },
+                { 
+                    id: "textos-criticos", 
+                    titulo: "Textos críticos", 
+                    tipo: "Ensayo Curatorial",
+                    doi: "No aplica (Catálogo Institucional)",
+                    revista: "Salón Nacional de Artistas",
+                    año: "2022",
+                    detalles: "La estética del sudor: representaciones de la labor obrera en la plástica colombiana contemporánea." 
+                },
+                { 
+                    id: "proyectos-inv", 
+                    titulo: "Proyectos de investigación", 
+                    tipo: "Proyecto Financiado",
+                    doi: "Cod: INV-PED-8890",
+                    revista: "Vicerrectoría de Investigaciones",
+                    año: "2023",
+                    detalles: "Cartografías del saber informal: sistematización pedagógica de los oficios de autoconstrucción." 
+                },
+                { 
+                    id: "conferencias", 
+                    titulo: "Conferencias y ponencias", 
+                    tipo: "Ponencia Arbitrada",
+                    doi: "Congreso de Sociología del Arte",
+                    revista: "Universidad de Buenos Aires",
+                    año: "2024",
+                    detalles: "Intervenciones viales y la subversión del sentido normativo en el espacio de tránsito." 
+                },
+                { 
+                    id: "tecnicos", 
+                    titulo: "Documentos técnicos", 
+                    tipo: "Informe de Política Pública",
+                    doi: "MinCultura CO - 2021",
+                    revista: "Dirección de Artes Visuales",
+                    año: "2021",
+                    detalles: "Lineamientos técnicos para la remuneración de las prácticas artísticas comunitarias." 
+                }
+            ],
+            exhibiciones: [
+                { ano: "2024", titulo: "Bienal de Arte de Bucaramanga (Artista Ganador)", lugar: "Bucaramanga, Colombia", tipo: "Premios" },
+                { ano: "2023", titulo: "Campus: Fichas de Exclusión (Individual)", lugar: "Galería de Arte N-9, Bogotá", tipo: "Individuales" },
+                { ano: "2022", titulo: "Post Festum (Individual)", lugar: "Espacio de Arte Contemporáneo, Cali", tipo: "Individuales" },
+                { ano: "2022", titulo: "Festival de Performance Urbana", lugar: "Plaza de Bolívar, Bogotá", tipo: "Festivales" },
+                { ano: "2021", titulo: "Muestra Nacional de Fotografía Documental", lugar: "Museo de Arte Moderno, Medellín", tipo: "Colectivas" },
+                { ano: "2021", titulo: "Residencia Artística del Bronx", lugar: "Bronx Creative Hub, Bogotá", tipo: "Residencias" },
+                { ano: "2020", titulo: "Premio de Artes Plásticas de Bogotá", lugar: "Fundación Gilberto Alzate Avendaño", tipo: "Premios" }
+            ]
+        };
+    </script>
+
+    <header class="border-b border-archive-border dark:border-archive-darkBorder sticky top-0 bg-archive-paper/90 dark:bg-archive-darkPaper/90 backdrop-blur-md z-40 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-4 gap-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-lg font-mono tracking-tight font-medium uppercase text-archive-ink dark:text-archive-darkInk">
+                            <a href="#" onclick="navigate('home')" class="hover:text-archive-vialBlue transition-colors">
+                                Carlos Camacho
+                            </a>
+                        </h1>
+                        <p class="text-xs font-mono text-neutral-500 uppercase mt-0.5">
+                            REG-ID: COL-2026-CC-89 | Artista & Investigador
+                        </p>
+                    </div>
+                    <!-- Mobile Menu Button & Mode Switch -->
+                    <div class="flex items-center gap-3 md:hidden">
+                        <button onclick="toggleDarkMode()" class="p-1 text-neutral-500 hover:text-archive-ink dark:hover:text-archive-darkInk" aria-label="Toggle Dark Mode">
+                            <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                            <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                        </button>
+                        <button onclick="toggleMobileMenu()" class="p-1 text-neutral-500 hover:text-archive-ink dark:hover:text-archive-darkInk" aria-label="Toggle Menu">
+                            <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs (Technical Monospace Aesthetic) -->
+                <nav id="desktop-nav" class="hidden md:flex flex-wrap items-center gap-1 text-xs font-mono uppercase">
+                    <button onclick="navigate('home')" class="nav-btn px-3 py-1.5 border border-transparent rounded hover:border-archive-border dark:hover:border-archive-darkBorder transition-all" data-tab="home">Home</button>
+                    <button onclick="navigate('obra')" class="nav-btn px-3 py-1.5 border border-transparent rounded hover:border-archive-border dark:hover:border-archive-darkBorder transition-all" data-tab="obra">Obra</button>
+                    <button onclick="navigate('procesos')" class="nav-btn px-3 py-1.5 border border-transparent rounded hover:border-archive-border dark:hover:border-archive-darkBorder transition-all" data-tab="procesos">Procesos</button>
+                    <button onclick="navigate('investigacion')" class="nav-btn px-3 py-1.5 border border-transparent rounded hover:border-archive-border dark:hover:border-archive-darkBorder transition-all" data-tab="investigacion">Investigación</button>
+                    <button onclick="navigate('exhibiciones')" class="nav-btn px-3 py-1.5 border border-transparent rounded hover:border-archive-border dark:hover:border-archive-darkBorder transition-all" data-tab="exhibiciones">Exhibiciones</button>
+                    <button onclick="navigate('sobre-mi')" class="nav-btn px-3 py-1.5 border border-transparent rounded hover:border-archive-border dark:hover:border-archive-darkBorder transition-all" data-tab="sobre-mi">Sobre mí</button>
+                    <button onclick="navigate('contacto')" class="nav-btn px-3 py-1.5 border border-transparent rounded hover:border-archive-border dark:hover:border-archive-darkBorder transition-all" data-tab="contacto">Contacto</button>
+                    
+                    <div class="h-4 w-[1px] bg-archive-border dark:bg-archive-darkBorder mx-2"></div>
+                    
+                    <button onclick="toggleDarkMode()" class="p-1.5 border border-transparent rounded hover:border-archive-border dark:hover:border-archive-darkBorder transition-all" aria-label="Toggle Dark Mode">
+                        <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-nav" class="hidden border-t border-archive-border dark:border-archive-darkBorder md:hidden bg-archive-paper dark:bg-archive-darkPaper font-mono text-xs uppercase">
+            <div class="px-4 py-3 flex flex-col gap-2">
+                <button onclick="navigate('home'); toggleMobileMenu()" class="text-left py-2 border-b border-neutral-100 dark:border-neutral-900 block" data-tab="home">Home</button>
+                <button onclick="navigate('obra'); toggleMobileMenu()" class="text-left py-2 border-b border-neutral-100 dark:border-neutral-900 block" data-tab="obra">Obra</button>
+                <button onclick="navigate('procesos'); toggleMobileMenu()" class="text-left py-2 border-b border-neutral-100 dark:border-neutral-900 block" data-tab="procesos">Procesos</button>
+                <button onclick="navigate('investigacion'); toggleMobileMenu()" class="text-left py-2 border-b border-neutral-100 dark:border-neutral-900 block" data-tab="investigacion">Investigación</button>
+                <button onclick="navigate('exhibiciones'); toggleMobileMenu()" class="text-left py-2 border-b border-neutral-100 dark:border-neutral-900 block" data-tab="exhibiciones">Exhibiciones</button>
+                <button onclick="navigate('sobre-mi'); toggleMobileMenu()" class="text-left py-2 border-b border-neutral-100 dark:border-neutral-900 block" data-tab="sobre-mi">Sobre mí</button>
+                <button onclick="navigate('contacto'); toggleMobileMenu()" class="text-left py-2 block" data-tab="contacto">Contacto</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow flex flex-col">
+        <!-- Floating Toast Message Container -->
+        <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-archive-ink text-archive-paper dark:bg-archive-darkInk dark:text-archive-darkPaper px-4 py-2.5 font-mono text-xs rounded border border-archive-border dark:border-archive-darkBorder flex items-center gap-2 shadow-lg">
+            <i data-lucide="info" class="w-4 h-4"></i>
+            <span id="toast-text">Acción completada</span>
+        </div>
+
+        <!-- ================= HOME TAB ================= -->
+        <!-- Felipe Castelblanco visual grid & raw text overlay -->
+        <section id="tab-home" class="tab-content relative flex-grow flex flex-col justify-between max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 lg:py-16 fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start relative z-10">
+                <div class="lg:col-span-8 flex flex-col gap-6">
+                    <!-- Subtle Typewriter Registry Ficha -->
+                    <span class="font-mono text-xs uppercase tracking-wider text-archive-vialBlue dark:text-blue-400">
+                        DECLARACIÓN DE PRÁCTICA // REGISTRY-882
+                    </span>
+                    <!-- Big Serif Typography Text representing academic weight -->
+                    <h2 id="home-statement-text" class="text-2xl sm:text-3xl lg:text-4xl font-serif leading-relaxed text-archive-ink dark:text-archive-darkInk">
+                        <!-- Placed dynamically via JS -->
+                    </h2>
+                    <div class="flex flex-wrap gap-4 mt-4">
+                        <button onclick="navigate('obra')" class="bg-archive-vialBlue hover:bg-blue-700 text-white font-mono text-xs uppercase px-5 py-3 transition-colors rounded flex items-center gap-2">
+                            <span>Ingresar al Catálogo de Obra</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="navigate('sobre-mi')" class="border border-archive-border dark:border-archive-darkBorder hover:border-archive-ink dark:hover:border-archive-darkInk font-mono text-xs uppercase px-5 py-3 transition-all rounded">
+                            Leer Statement
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Academic Sidebar Metadata (Castelblanco) -->
+                <div class="lg:col-span-4 border border-archive-border dark:border-archive-darkBorder p-6 bg-neutral-50 dark:bg-neutral-900/50 rounded font-mono text-xs flex flex-col gap-4">
+                    <div class="border-b border-archive-border dark:border-archive-darkBorder pb-2">
+                        <h3 class="font-semibold uppercase text-archive-ink dark:text-archive-darkInk">Metadatos de Práctica</h3>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-neutral-500">Origen:</span>
+                        <span>Bogotá, Colombia</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-neutral-500">Campos:</span>
+                        <span>Performance, Urbanismo, Etnografía</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-neutral-500">Líneas de Inv:</span>
+                        <span>Trabajo Precarizado, Pedagogía Social</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-neutral-500">Estado de Red:</span>
+                        <span class="text-green-600 dark:text-green-400 flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span> Activo
+                        </span>
+                    </div>
+                    <div class="border-t border-archive-border dark:border-archive-darkBorder pt-4 mt-2">
+                        <p class="text-neutral-500 leading-relaxed text-[11px]">
+                            *Este dispositivo opera como un dossier etnográfico que interseca la resistencia visual con el rigor analítico.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subtle generative canvas video loop simulation (Castelblanco style) -->
+            <div class="mt-12 border border-archive-border dark:border-archive-darkBorder rounded overflow-hidden relative bg-neutral-900/10 dark:bg-black/40 h-64 lg:h-96">
+                <canvas id="ambient-canvas" class="absolute inset-0 w-full h-full object-cover mix-blend-difference opacity-40 dark:opacity-20 pointer-events-none"></canvas>
+                <div class="absolute bottom-4 left-4 font-mono text-[10px] text-neutral-500 dark:text-neutral-400 bg-archive-paper/80 dark:bg-archive-darkPaper/80 px-2 py-1 rounded border border-archive-border/50 dark:border-archive-darkBorder/50 flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 bg-red-600 rounded-full animate-ping"></span>
+                    <span>LIVE_FEED: DRIFT_MAP_099 (Simulación de deriva urbana)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= OBRA ARCHIVE GRID ================= -->
+        <!-- Ai Weiwei style minimal index list & Sophie Calle dossiers -->
+        <section id="tab-obra" class="tab-content flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 fade-in hidden">
+            <!-- Filter Options (Barebones Technical Style) -->
+            <div class="border-b border-archive-border dark:border-archive-darkBorder pb-4 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-mono text-sm uppercase font-semibold text-archive-ink dark:text-archive-darkInk">Archivo General de Obras</h2>
+                    <p class="text-xs text-neutral-500 font-mono mt-1">Haga click en un expediente para abrir la documentación fotográfica.</p>
+                </div>
+                <div class="flex items-center gap-1.5 font-mono text-xs uppercase">
+                    <button onclick="filterObra('all')" id="btn-filter-all" class="px-3 py-1.5 border border-archive-vialBlue text-archive-vialBlue dark:border-blue-500 dark:text-blue-400 rounded">Todas</button>
+                    <button onclick="filterObra('Serie Principal')" id="btn-filter-principal" class="px-3 py-1.5 border border-transparent hover:border-archive-border dark:hover:border-archive-darkBorder rounded">Series Principales</button>
+                    <button onclick="filterObra('Colaboraciones')" id="btn-filter-colab" class="px-3 py-1.5 border border-transparent hover:border-archive-border dark:hover:border-archive-darkBorder rounded">Colaboraciones</button>
+                </div>
+            </div>
+
+            <!-- The Grid System with Real Grayscale Hover effect -->
+            <div id="obra-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1px bg-archive-border dark:bg-archive-darkBorder border border-archive-border dark:border-archive-darkBorder rounded overflow-hidden">
+                <!-- Injected dynamically via JS -->
+            </div>
+
+            <!-- Single Sophie Calle Dossier Modal (In-page dynamic overlay for forensic evidence feeling) -->
+            <div id="dossier-panel" class="hidden mt-12 border-t border-archive-border dark:border-archive-darkBorder pt-8">
+                <div class="flex items-center justify-between mb-6">
+                    <button onclick="closeDossier()" class="font-mono text-xs uppercase text-archive-vialBlue dark:text-blue-400 flex items-center gap-1 hover:underline">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span>Volver al índice general</span>
+                    </button>
+                    <span id="dossier-technical-id" class="font-mono text-xs text-neutral-500 uppercase">EXPEDIENTE NO: #CC-xxxx</span>
+                </div>
+
+                <div class="max-w-3xl mx-auto bg-neutral-50 dark:bg-neutral-900/30 border border-archive-border dark:border-archive-darkBorder rounded p-6 sm:p-10">
+                    <!-- Technical File Header -->
+                    <div class="border-b border-dashed border-archive-border dark:border-archive-darkBorder pb-6 mb-8 font-mono text-xs">
+                        <h3 class="text-lg font-bold uppercase mb-2 text-archive-ink dark:text-archive-darkInk" id="dossier-title">Campus</h3>
+                        <p class="text-neutral-500 mb-4" id="dossier-desc">Descripción técnica de la serie.</p>
+                        <div class="grid grid-cols-2 gap-y-2 gap-x-4">
+                            <div><span class="text-neutral-500">AÑO:</span> <span id="dossier-year" class="text-archive-ink dark:text-archive-darkInk">2023</span></div>
+                            <div><span class="text-neutral-500">CATEGORÍA:</span> <span id="dossier-category" class="text-archive-ink dark:text-archive-darkInk">Serie Principal</span></div>
+                            <div><span class="text-neutral-500">TÉCNICA:</span> <span id="dossier-technique" class="text-archive-ink dark:text-archive-darkInk">Instalación</span></div>
+                            <div><span class="text-neutral-500">LOCACIÓN:</span> <span id="dossier-location" class="text-archive-ink dark:text-archive-darkInk">Bogotá</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Flow of images with generous vertical spacing and technical footnotes (Sophie Calle) -->
+                    <div id="dossier-images" class="flex flex-col gap-12">
+                        <!-- Injected dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PROCESOS BITÁCORA ================= -->
+        <!-- Sophie Calle intimate notebook diary layout -->
+        <section id="tab-procesos" class="tab-content flex-grow max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 fade-in hidden">
+            <div class="border-b border-archive-border dark:border-archive-darkBorder pb-4 mb-8">
+                <h2 class="font-mono text-sm uppercase font-semibold text-archive-ink dark:text-archive-darkInk">Bitácoras y Diarios Etnográficos</h2>
+                <p class="text-xs text-neutral-500 font-mono mt-1">Registros diarios, transcripciones de campo y reflexiones metodológicas.</p>
+            </div>
+
+            <div class="flex flex-col gap-10">
+                <!-- Dynamic processes cards styling: typewriter diary style -->
+                <div id="procesos-list" class="flex flex-col gap-8">
+                    <!-- Injected dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= INVESTIGACIÓN ACADÉMICA ================= -->
+        <!-- Castelblanco style rich database layout -->
+        <section id="tab-investigacion" class="tab-content flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 fade-in hidden">
+            <div class="border-b border-archive-border dark:border-archive-darkBorder pb-4 mb-8">
+                <h2 class="font-mono text-sm uppercase font-semibold text-archive-ink dark:text-archive-darkInk">Investigación Académica & Publicaciones</h2>
+                <p class="text-xs text-neutral-500 font-mono mt-1">Registros de indexación, publicaciones científicas y proyectos técnicos consultados.</p>
+            </div>
+
+            <div class="overflow-x-auto border border-archive-border dark:border-archive-darkBorder rounded">
+                <table class="min-w-full divide-y divide-archive-border dark:divide-archive-darkBorder font-mono text-xs">
+                    <thead class="bg-neutral-50 dark:bg-neutral-900/50">
+                        <tr>
+                            <th scope="col" class="px-6 py-4 text-left font-medium uppercase text-neutral-500 tracking-wider">Año</th>
+                            <th scope="col" class="px-6 py-4 text-left font-medium uppercase text-neutral-500 tracking-wider">Tipo / Código</th>
+                            <th scope="col" class="px-6 py-4 text-left font-medium uppercase text-neutral-500 tracking-wider">Publicación / Proyecto</th>
+                            <th scope="col" class="px-6 py-4 text-left font-medium uppercase text-neutral-500 tracking-wider">Indexación / Medio</th>
+                            <th scope="col" class="px-6 py-4 class text-center font-medium uppercase text-neutral-500 tracking-wider">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="investigacion-tbody" class="divide-y divide-archive-border dark:divide-archive-darkBorder bg-archive-paper dark:bg-archive-darkPaper">
+                        <!-- Injected dynamically via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Metodologías de Rigor Científico Banner -->
+            <div class="mt-12 p-6 border border-dashed border-archive-vialBlue/40 dark:border-blue-500/40 bg-archive-vialBlue/5 dark:bg-blue-500/5 rounded flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-start gap-3">
+                    <i data-lucide="award" class="w-6 h-6 text-archive-vialBlue dark:text-blue-400 shrink-0 mt-0.5"></i>
+                    <div>
+                        <h4 class="font-mono text-xs font-bold uppercase text-archive-ink dark:text-archive-darkInk">Registro de Indexación Científica</h4>
+                        <p class="text-xs text-neutral-500 mt-1">Todos los proyectos vinculan producción artística con DOI de registro internacional.</p>
+                    </div>
+                </div>
+                <button onclick="showToast('Buscador Scopus cargando...')" class="text-xs font-mono uppercase bg-archive-vialBlue hover:bg-blue-700 text-white px-4 py-2 rounded transition-colors self-start md:self-auto">
+                    Consultar ORCID
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= EXHIBICIONES & CV ================= -->
+        <!-- Ai Weiwei naked list data tables -->
+        <section id="tab-exhibiciones" class="tab-content flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 fade-in hidden">
+            <div class="border-b border-archive-border dark:border-archive-darkBorder pb-4 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-mono text-sm uppercase font-semibold text-archive-ink dark:text-archive-darkInk">Historial de Exhibiciones e Hitos</h2>
+                    <p class="text-xs text-neutral-500 font-mono mt-1">Cronología factual de intervenciones, muestras y reconocimientos del autor.</p>
+                </div>
+                <!-- Dynamic chronological filters -->
+                <div class="flex flex-wrap gap-1 font-mono text-[11px] uppercase">
+                    <button onclick="filterExhibiciones('all')" id="btn-exh-all" class="px-2.5 py-1 border border-archive-vialBlue text-archive-vialBlue dark:border-blue-500 dark:text-blue-400 rounded">Todas</button>
+                    <button onclick="filterExhibiciones('Individuales')" id="btn-exh-ind" class="px-2.5 py-1 border border-transparent hover:border-archive-border dark:hover:border-archive-darkBorder rounded">Individuales</button>
+                    <button onclick="filterExhibiciones('Colectivas')" id="btn-exh-col" class="px-2.5 py-1 border border-transparent hover:border-archive-border dark:hover:border-archive-darkBorder rounded">Colectivas</button>
+                    <button onclick="filterExhibiciones('Premios')" id="btn-exh-pre" class="px-2.5 py-1 border border-transparent hover:border-archive-border dark:hover:border-archive-darkBorder rounded">Premios</button>
+                </div>
+            </div>
+
+            <!-- Ai Weiwei pure factual raw list -->
+            <div class="border border-archive-border dark:border-archive-darkBorder rounded overflow-hidden">
+                <div class="flex flex-col divide-y divide-archive-border dark:divide-archive-darkBorder" id="exhibiciones-list">
+                    <!-- Injected dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SOBRE MÍ ================= -->
+        <!-- Split layout screen: Bio, Statement & institution downloads -->
+        <section id="tab-sobre-mi" class="tab-content flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 fade-in hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left column: Portrait and PDF downloads -->
+                <div class="lg:col-span-5 flex flex-col gap-6 sticky top-24">
+                    <!-- Technical Identity Portrait Placeholder with fine borders -->
+                    <div class="border border-archive-border dark:border-archive-darkBorder p-2 rounded bg-neutral-100 dark:bg-neutral-900 overflow-hidden group">
+                        <div class="relative bg-neutral-300 dark:bg-neutral-800 aspect-[4/5] flex items-center justify-center">
+                            <i data-lucide="user" class="w-16 h-16 text-neutral-500 group-hover:scale-105 transition-transform duration-500"></i>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                                <span class="font-mono text-xs text-white">Carlos Camacho, Registro de Retrato (2025)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- CV Downloads -->
+                    <div class="border border-archive-border dark:border-archive-darkBorder p-6 rounded flex flex-col gap-4 font-mono text-xs">
+                        <h3 class="font-bold uppercase tracking-tight text-archive-ink dark:text-archive-darkInk">Documentos de Acreditación</h3>
+                        <div class="flex flex-col gap-2">
+                            <button onclick="triggerFictionalDownload('CV_Carlos_Camacho_Artistico.pdf')" class="border border-archive-vialBlue text-archive-vialBlue hover:bg-archive-vialBlue hover:text-white dark:border-blue-500 dark:text-blue-400 dark:hover:bg-blue-500 dark:hover:text-black py-2.5 px-3 rounded transition-all flex items-center justify-between">
+                                <span>1. CV ARTÍSTICO (PDF)</span>
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="triggerFictionalDownload('CV_Carlos_Camacho_Academico.pdf')" class="border border-archive-vialBlue text-archive-vialBlue hover:bg-archive-vialBlue hover:text-white dark:border-blue-500 dark:text-blue-400 dark:hover:bg-blue-500 dark:hover:text-black py-2.5 px-3 rounded transition-all flex items-center justify-between">
+                                <span>2. CV ACADÉMICO / PUBLICACIONES (PDF)</span>
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right column: Dense biographical & statement texts -->
+                <div class="lg:col-span-7 flex flex-col gap-8">
+                    <!-- Bio Corta section -->
+                    <div>
+                        <span class="font-mono text-xs text-neutral-500 uppercase">Ficha Biográfica Básica</span>
+                        <h2 class="text-xl font-bold uppercase text-archive-ink dark:text-archive-darkInk mt-1 mb-4">Biografía Corta</h2>
+                        <p id="bio-corta-text" class="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-sans">
+                            <!-- Injected dynamically via JS -->
+                        </p>
+                    </div>
+
+                    <hr class="border-archive-border dark:border-archive-darkBorder">
+
+                    <!-- Bio Extendida section -->
+                    <div>
+                        <span class="font-mono text-xs text-neutral-500 uppercase">Ficha Biográfica Avanzada</span>
+                        <h2 class="text-xl font-bold uppercase text-archive-ink dark:text-archive-darkInk mt-1 mb-4">Biografía Extendida</h2>
+                        <div id="bio-extendida-text" class="text-sm text-neutral-700 dark:text-neutral-300 space-y-4 leading-relaxed font-sans">
+                            <!-- Injected dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <hr class="border-archive-border dark:border-archive-darkBorder">
+
+                    <!-- Statement section -->
+                    <div class="bg-neutral-50 dark:bg-neutral-900/30 p-6 border border-archive-border dark:border-archive-darkBorder rounded">
+                        <span class="font-mono text-xs text-archive-vialBlue dark:text-blue-400 uppercase">Manifiesto de Práctica</span>
+                        <h2 class="text-xl font-bold uppercase text-archive-ink dark:text-archive-darkInk mt-1 mb-4">Statement de Obra</h2>
+                        <p id="statement-text" class="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-serif italic">
+                            <!-- Injected dynamically via JS -->
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= CONTACTO & EXTERNO ================= -->
+        <section id="tab-contacto" class="tab-content flex-grow max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 fade-in hidden">
+            <div class="border-b border-archive-border dark:border-archive-darkBorder pb-4 mb-8">
+                <h2 class="font-mono text-sm uppercase font-semibold text-archive-ink dark:text-archive-darkInk">Canales de Contacto e Interacción</h2>
+                <p class="text-xs text-neutral-500 font-mono mt-1">Formulario de registro directo, redes profesionales y bitácoras asociadas.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <!-- Left: Form -->
+                <div class="md:col-span-7">
+                    <form onsubmit="handleContactSubmit(event)" class="flex flex-col gap-4 font-mono text-xs">
+                        <div class="flex flex-col gap-1.5">
+                            <label for="contact-name" class="text-neutral-500 uppercase">Remitente / Entidad:</label>
+                            <input required type="text" id="contact-name" class="border border-archive-border dark:border-archive-darkBorder bg-transparent p-3 rounded text-archive-ink dark:text-archive-darkInk focus:outline-none focus:border-archive-vialBlue dark:focus:border-blue-500 transition-colors" placeholder="Su nombre o institución...">
+                        </div>
+                        <div class="flex flex-col gap-1.5">
+                            <label for="contact-email" class="text-neutral-500 uppercase">Correo Electrónico:</label>
+                            <input required type="email" id="contact-email" class="border border-archive-border dark:border-archive-darkBorder bg-transparent p-3 rounded text-archive-ink dark:text-archive-darkInk focus:outline-none focus:border-archive-vialBlue dark:focus:border-blue-500 transition-colors" placeholder="ejemplo@correo.com">
+                        </div>
+                        <div class="flex flex-col gap-1.5">
+                            <label for="contact-msg" class="text-neutral-500 uppercase">Mensaje / Propuesta:</label>
+                            <textarea required id="contact-msg" rows="5" class="border border-archive-border dark:border-archive-darkBorder bg-transparent p-3 rounded text-archive-ink dark:text-archive-darkInk focus:outline-none focus:border-archive-vialBlue dark:focus:border-blue-500 transition-colors resize-none" placeholder="Escriba su mensaje aquí..."></textarea>
+                        </div>
+                        <button type="submit" class="bg-archive-vialBlue hover:bg-blue-700 text-white font-mono text-xs uppercase py-3 rounded transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Enviar Solicitud de Registro</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right: Information & External links -->
+                <div class="md:col-span-5 flex flex-col gap-6">
+                    <div class="border border-archive-border dark:border-archive-darkBorder p-6 rounded flex flex-col gap-4 font-mono text-xs">
+                        <h3 class="font-bold uppercase tracking-tight text-archive-ink dark:text-archive-darkInk">Enlaces y Registros</h3>
+                        
+                        <div class="flex flex-col gap-2">
+                            <a href="https://orcid.org" target="_blank" rel="noopener" class="flex items-center justify-between p-3 border border-neutral-100 dark:border-neutral-900 hover:border-archive-border dark:hover:border-archive-darkBorder rounded transition-all">
+                                <span>ORCID ACADÉMICO</span>
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                            <a href="https://instagram.com" target="_blank" rel="noopener" class="flex items-center justify-between p-3 border border-neutral-100 dark:border-neutral-900 hover:border-archive-border dark:hover:border-archive-darkBorder rounded transition-all">
+                                <span>INSTAGRAM ARCHIVE</span>
+                                <i data-lucide="instagram" class="w-4 h-4"></i>
+                            </a>
+                            <a href="https://wordpress.org" target="_blank" rel="noopener" class="flex items-center justify-between p-3 border border-neutral-100 dark:border-neutral-900 hover:border-archive-border dark:hover:border-archive-darkBorder rounded transition-all text-archive-vialBlue dark:text-blue-400">
+                                <span>BLOG EXTERNO (WORDPRESS)</span>
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="p-6 border border-dashed border-archive-border dark:border-archive-darkBorder rounded font-mono text-[11px] text-neutral-500 flex flex-col gap-2">
+                        <span class="font-bold uppercase text-neutral-600 dark:text-neutral-400">Aviso legal y archivo</span>
+                        <p>Toda la información volcada en este dispositivo forma parte del registro etnográfico continuo de la obra del artista visual Carlos Camacho.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer System -->
+    <footer class="border-t border-archive-border dark:border-archive-darkBorder py-6 bg-neutral-50 dark:bg-neutral-900/40 text-neutral-500 font-mono text-xs transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <span>© 2026 Carlos Camacho. Todos los derechos reservados.</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="triggerFictionalDownload('CV_Carlos_Camacho_Artistico.pdf')" class="hover:text-archive-vialBlue transition-colors">[CV Artístico]</button>
+                <button onclick="triggerFictionalDownload('CV_Carlos_Camacho_Academico.pdf')" class="hover:text-archive-vialBlue transition-colors">[CV Académico]</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Application Logic -->
+    <script>
+        // Global State Variables
+        let currentTab = 'home';
+        let currentObraFilter = 'all';
+        let currentExhFilter = 'all';
+
+        // Initial Data Load
+        window.addEventListener('DOMContentLoaded', () => {
+            // Load texts from dataset
+            document.getElementById('home-statement-text').innerText = `"${APP_DATA.artista.home_text}"`;
+            document.getElementById('bio-corta-text').innerText = APP_DATA.artista.bio_corta;
+            document.getElementById('statement-text').innerText = APP_DATA.artista.statement;
+
+            // Structure extended biography with paragraphs
+            const extBioContainer = document.getElementById('bio-extendida-text');
+            extBioContainer.innerHTML = '';
+            APP_DATA.artista.bio_extendida.split('\n\n').forEach(paragraph => {
+                const p = document.createElement('p');
+                p.innerText = paragraph;
+                extBioContainer.appendChild(p);
+            });
+
+            // Initialize views
+            renderObraGrid();
+            renderProcesosList();
+            renderInvestigacionTable();
+            renderExhibicionesList();
+            initAmbientCanvas();
+
+            // Setup icons
+            lucide.createIcons();
+
+            // Setup Light/Dark Mode based on preferences
+            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // 1. Theme Manager
+        function toggleDarkMode() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // 2. Navigation System (SPA router)
+        function navigate(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(element => {
+                element.classList.add('hidden');
+            });
+
+            // Show active tab
+            const targetTab = document.getElementById(`tab-${tabId}`);
+            if (targetTab) {
+                targetTab.classList.remove('hidden');
+            }
+
+            // Update Menu Buttons active states
+            document.querySelectorAll('.nav-btn, #mobile-nav button').forEach(button => {
+                if (button.getAttribute('data-tab') === tabId) {
+                    button.classList.add('border-archive-vialBlue', 'text-archive-vialBlue', 'dark:border-blue-500', 'dark:text-blue-400');
+                    button.classList.remove('border-transparent');
+                } else {
+                    button.classList.remove('border-archive-vialBlue', 'text-archive-vialBlue', 'dark:border-blue-500', 'dark:text-blue-400');
+                    button.classList.add('border-transparent');
+                }
+            });
+
+            // Scroll to top of window
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            currentTab = tabId;
+
+            // Close Dossier detail panel when navigating out or re-entering obra
+            if (tabId === 'obra') {
+                closeDossier();
+            }
+        }
+
+        // 3. Mobile Navigation Menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-nav');
+            const icon = document.querySelector('#menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.setAttribute('data-lucide', 'x');
+            } else {
+                menu.classList.add('hidden');
+                icon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        }
+
+        // 4. Toast Alerts
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const text = document.getElementById('toast-text');
+            text.innerText = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        // 5. Ambient Canvas Topography Loop (Felipe Castelblanco simulation style)
+        function initAmbientCanvas() {
+            const canvas = document.getElementById('ambient-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            let width = canvas.width = canvas.parentElement.clientWidth;
+            let height = canvas.height = canvas.parentElement.clientHeight;
+
+            window.addEventListener('resize', () => {
+                if (canvas && canvas.parentElement) {
+                    width = canvas.width = canvas.parentElement.clientWidth;
+                    height = canvas.height = canvas.parentElement.clientHeight;
+                }
+            });
+
+            // Conceptual particles simulating drift trajectories
+            const particles = [];
+            const particleCount = 60;
+            
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: (Math.random() - 0.5) * 0.4,
+                    size: Math.random() * 2 + 1,
+                    history: []
+                });
+            }
+
+            function animate() {
+                ctx.fillStyle = 'rgba(0,0,0,0.04)';
+                ctx.fillRect(0, 0, width, height);
+
+                ctx.strokeStyle = document.documentElement.classList.contains('dark') ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.07)';
+                ctx.lineWidth = 0.5;
+
+                // Subtle grid backing
+                const gridSize = 40;
+                for (let x = 0; x < width; x += gridSize) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, height);
+                    ctx.stroke();
+                }
+                for (let y = 0; y < height; y += gridSize) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(width, y);
+                    ctx.stroke();
+                }
+
+                // Render conceptual trajectories
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    p.history.push({ x: p.x, y: p.y });
+                    if (p.history.length > 25) {
+                        p.history.shift();
+                    }
+
+                    // Draw connection path (drift trail)
+                    ctx.beginPath();
+                    ctx.moveTo(p.history[0].x, p.history[0].y);
+                    for (let i = 1; i < p.history.length; i++) {
+                        ctx.lineTo(p.history[i].x, p.history[i].y);
+                    }
+                    ctx.strokeStyle = document.documentElement.classList.contains('dark') ? 'rgba(255, 255, 255, 0.15)' : 'rgba(0, 68, 204, 0.15)';
+                    ctx.stroke();
+
+                    // Dot
+                    ctx.fillStyle = document.documentElement.classList.contains('dark') ? '#ffffff' : '#0044CC';
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // 6. Obra Renderers & Filters
+        function renderObraGrid() {
+            const grid = document.getElementById('obra-grid');
+            grid.innerHTML = '';
+
+            const filtered = APP_DATA.series_obra.filter(obra => {
+                if (currentObraFilter === 'all') return true;
+                return obra.categoria === currentObraFilter;
+            });
+
+            filtered.forEach(obra => {
+                const cell = document.createElement('div');
+                cell.className = "bg-archive-paper dark:bg-archive-darkPaper p-6 hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-all cursor-pointer flex flex-col justify-between group";
+                cell.onclick = () => openDossier(obra.id);
+
+                // Representing the visual with a conceptual vector artwork reacting to hover
+                cell.innerHTML = `
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-center justify-between font-mono text-[10px] text-neutral-500 uppercase">
+                            <span>REG: #${obra.registro || 'CC-XXXX'}</span>
+                            <span>${obra.año}</span>
+                        </div>
+                        
+                        <!-- Technical Box Mock Graphic (Reacting from grayscale to beautiful blue overlay) -->
+                        <div class="aspect-video bg-neutral-200 dark:bg-neutral-800 rounded border border-archive-border dark:border-archive-darkBorder relative overflow-hidden flex items-center justify-center p-4">
+                            <div class="absolute inset-0 grayscale group-hover:grayscale-0 transition-all duration-700 opacity-80 group-hover:opacity-100 flex items-center justify-center bg-neutral-100 dark:bg-neutral-900">
+                                <i data-lucide="folder-archive" class="w-12 h-12 text-neutral-400 group-hover:text-archive-vialBlue dark:group-hover:text-blue-400 transition-colors"></i>
+                            </div>
+                            <div class="absolute bottom-2 left-2 right-2 bg-black/70 p-2 text-[10px] font-mono text-white opacity-0 group-hover:opacity-100 transition-opacity rounded">
+                                VER DOCUMENTOS DE EVIDENCIA
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-sm font-bold uppercase text-archive-ink dark:text-archive-darkInk font-mono group-hover:text-archive-vialBlue dark:group-hover:text-blue-400 transition-colors">
+                                ${obra.titulo}
+                            </h3>
+                            <p class="text-xs text-neutral-500 font-mono mt-1">
+                                Categoria: ${obra.categoria}
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-dashed border-archive-border dark:border-archive-darkBorder pt-4 mt-4 flex items-center justify-between font-mono text-[10px]">
+                        <span class="text-neutral-400 uppercase">Consultar Ficha</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-neutral-400 group-hover:text-archive-ink dark:group-hover:text-archive-darkInk transition-colors"></i>
+                    </div>
+                `;
+
+                grid.appendChild(cell);
+            });
+            lucide.createIcons();
+        }
+
+        function filterObra(category) {
+            currentObraFilter = category;
+            
+            // Adjust buttons active status
+            document.querySelectorAll('#tab-obra button').forEach(btn => {
+                if(btn.id.startsWith('btn-filter')) {
+                    btn.classList.remove('border-archive-vialBlue', 'text-archive-vialBlue', 'dark:border-blue-500', 'dark:text-blue-400');
+                    btn.classList.add('border-transparent');
+                }
+            });
+
+            const targetBtnMap = {
+                'all': 'btn-filter-all',
+                'Serie Principal': 'btn-filter-principal',
+                'Colaboraciones': 'btn-filter-colab'
+            };
+            const activeBtn = document.getElementById(targetBtnMap[category]);
+            if(activeBtn) {
+                activeBtn.classList.add('border-archive-vialBlue', 'text-archive-vialBlue', 'dark:border-blue-500', 'dark:text-blue-400');
+                activeBtn.classList.remove('border-transparent');
+            }
+
+            renderObraGrid();
+            closeDossier();
+        }
+
+        // 7. Sophie Calle Dossier Display
+        function openDossier(obraId) {
+            if(!obraId) return;
+            const obra = APP_DATA.series_obra.find(o => o.id === obraId);
+            if(!obra) return;
+
+            document.getElementById('dossier-technical-id').innerText = `EXPEDIENTE NO: #${obra.registro || 'CC-XXXX'}`;
+            document.getElementById('dossier-title').innerText = obra.titulo;
+            document.getElementById('dossier-desc').innerText = obra.descripcion;
+            document.getElementById('dossier-year').innerText = obra.año;
+            document.getElementById('dossier-category').innerText = obra.categoria;
+            document.getElementById('dossier-technique').innerText = obra.tecnica || 'Instalación mixta';
+            document.getElementById('dossier-location').innerText = obra.locacion || 'Bogotá, Colombia';
+
+            // Flow of vertical images with footnote narratives (Sophie Calle aesthetic)
+            const imagesContainer = document.getElementById('dossier-images');
+            imagesContainer.innerHTML = '';
+
+            const imgs = obra.imagenes || [
+                { src: `https://placehold.co/800x500/18181b/ffffff?text=${obra.titulo}+I`, caption: "Registro de evidencia general #01" }
+            ];
+
+            imgs.forEach((img, idx) => {
+                const imgBlock = document.createElement('div');
+                imgBlock.className = "flex flex-col gap-3 border-b border-dashed border-archive-border dark:border-archive-darkBorder pb-8 last:border-0";
+                
+                imgBlock.innerHTML = `
+                    <div class="border border-archive-border dark:border-archive-darkBorder p-2 rounded bg-neutral-100 dark:bg-neutral-900">
+                        <img src="${img.src}" alt="${img.caption}" class="w-full object-cover rounded opacity-90 hover:opacity-100 transition-opacity">
+                    </div>
+                    <div class="font-mono text-[10px] text-neutral-500 leading-relaxed italic px-2 flex gap-2 items-start">
+                        <span class="font-bold text-archive-vialBlue dark:text-blue-400">Fig.${idx+1}:</span>
+                        <span>${img.caption}</span>
+                    </div>
+                `;
+                imagesContainer.appendChild(imgBlock);
+            });
+
+            document.getElementById('dossier-panel').classList.remove('hidden');
+            document.getElementById('dossier-panel').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeDossier() {
+            document.getElementById('dossier-panel').classList.add('hidden');
+        }
+
+        // 8. Procesos & Bitácora rendering
+        function renderProcesosList() {
+            const container = document.getElementById('procesos-list');
+            container.innerHTML = '';
+
+            APP_DATA.procesos.forEach(proc => {
+                const item = document.createElement('div');
+                item.className = "border border-archive-border dark:border-archive-darkBorder rounded p-6 sm:p-8 bg-neutral-50 dark:bg-neutral-900/40 relative flex flex-col gap-4";
+                item.innerHTML = `
+                    <div class="flex items-center justify-between font-mono text-[10px] text-neutral-500 uppercase">
+                        <span>Registro de Bitácora // ${proc.tipo}</span>
+                        <span>${proc.fecha}</span>
+                    </div>
+                    <div>
+                        <h3 class="text-md font-bold font-mono uppercase text-archive-ink dark:text-archive-darkInk mb-1">${proc.titulo}</h3>
+                        <p class="text-xs text-archive-vialBlue dark:text-blue-400 font-mono">${proc.descripcion}</p>
+                    </div>
+                    <hr class="border-archive-border dark:border-archive-darkBorder">
+                    <div class="text-sm font-serif leading-relaxed text-neutral-700 dark:text-neutral-300 italic whitespace-pre-wrap pl-4 border-l-2 border-neutral-300 dark:border-neutral-700">
+                        "${proc.contenido}"
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        // 9. Investigación Académica Tables (Ai Weiwei / Castelblanco crossover)
+        function renderInvestigacionTable() {
+            const tbody = document.getElementById('investigacion-tbody');
+            tbody.innerHTML = '';
+
+            APP_DATA.investigacion.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-neutral-50 dark:hover:bg-neutral-900/50 transition-colors";
+                
+                tr.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-neutral-500 font-bold">${item.año}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-archive-vialBlue dark:text-blue-400 uppercase font-semibold">${item.tipo}</td>
+                    <td class="px-6 py-4">
+                        <div class="font-bold text-archive-ink dark:text-archive-darkInk">${item.titulo}</div>
+                        <div class="text-neutral-500 font-sans mt-0.5">${item.detalles}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-neutral-500">${item.revista}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-center">
+                        <button onclick="triggerFictionalDownload('${item.id}.pdf')" class="text-neutral-500 hover:text-archive-vialBlue dark:hover:text-blue-400 p-1">
+                            <i data-lucide="download" class="w-4 h-4 mx-auto"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            lucide.createIcons();
+        }
+
+        // 10. Exhibiciones Brutalist chronological timeline (Ai Weiwei inspired)
+        function renderExhibicionesList() {
+            const container = document.getElementById('exhibiciones-list');
+            container.innerHTML = '';
+
+            const filtered = APP_DATA.exhibiciones.filter(exh => {
+                if (currentExhFilter === 'all') return true;
+                return exh.tipo === currentExhFilter;
+            });
+
+            filtered.forEach(exh => {
+                const row = document.createElement('div');
+                row.className = "flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 sm:px-6 hover:bg-neutral-100 dark:hover:bg-neutral-900 font-mono text-xs gap-2 sm:gap-4 transition-colors group";
+                
+                row.innerHTML = `
+                    <div class="flex items-center gap-4 sm:gap-6 shrink-0">
+                        <span class="text-archive-vialBlue dark:text-blue-400 font-bold w-12">${exh.ano}</span>
+                        <span class="text-[10px] text-neutral-400 uppercase border border-neutral-300 dark:border-neutral-700 px-2 py-0.5 rounded">${exh.tipo}</span>
+                    </div>
+                    <div class="flex-grow text-neutral-800 dark:text-neutral-300 font-bold uppercase text-left group-hover:text-archive-vialBlue dark:group-hover:text-blue-400 transition-colors">
+                        ${exh.titulo}
+                    </div>
+                    <div class="text-neutral-500 text-[11px] shrink-0">
+                        ${exh.lugar}
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function filterExhibiciones(filterType) {
+            currentExhFilter = filterType;
+            
+            // Adjust buttons active status
+            document.querySelectorAll('#tab-exhibiciones button').forEach(btn => {
+                if(btn.id.startsWith('btn-exh')) {
+                    btn.classList.remove('border-archive-vialBlue', 'text-archive-vialBlue', 'dark:border-blue-500', 'dark:text-blue-400');
+                    btn.classList.add('border-transparent');
+                }
+            });
+
+            const targetBtnMap = {
+                'all': 'btn-exh-all',
+                'Individuales': 'btn-exh-ind',
+                'Colectivas': 'btn-exh-col',
+                'Premios': 'btn-exh-pre'
+            };
+            const activeBtn = document.getElementById(targetBtnMap[filterType]);
+            if(activeBtn) {
+                activeBtn.classList.add('border-archive-vialBlue', 'text-archive-vialBlue', 'dark:border-blue-500', 'dark:text-blue-400');
+                activeBtn.classList.remove('border-transparent');
+            }
+
+            renderExhibicionesList();
+        }
+
+        // 11. Contacto Submit simulation
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const msg = document.getElementById('contact-msg').value;
+
+            // Simple visual response
+            showToast(`Registro enviado. Gracias, ${name}.`);
+            e.target.reset();
+        }
+
+        // 12. Fictional PDF downloads tracking
+        function triggerFictionalDownload(filename) {
+            showToast(`Iniciando descarga: ${filename}`);
+            console.log(`[DESCARGA REGISTRADA]: Solicitud para el archivo conceptual ${filename}`);
+        }
+    </script>
+</body>
+</html>
